@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy New Year, Lois Lane 💙</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background:
+        linear-gradient(
+          rgba(10, 37, 64, 0.7),
+          rgba(14, 92, 173, 0.7)
+        ),
+        url("images/ocean.jpg") center/cover no-repeat fixed;
+
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      width: 80%;
+      max-width: 500px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+      animation: float 4s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background: #ff6b81;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff4757;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* bubbles */
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      animation: rise linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🌊 Happy New Year 🌊</h1>
+    <h2>Lois Lane 💙</h2>
+
+    <p>
+      Like the ocean that never stops moving,  
+      my love for you keeps growing deeper every day.  
+      Thank you for being my calm, my strength, and my home.
+    </p>
+
+    <button id="btn" onclick="nextStep()">Click me 🐚</button>
+
+    <div id="message" class="hidden">
+      💖 This new year, I want more moments with you   
+      more laughter, more memories, and more love. Always you.
+    </div>
+
+    <div id="photo" class="hidden">
+      <img src="images/sweet.jpg" alt="Our cute memory 💙">
+    </div>
+  </div>
+
+  <script>
+    let step = 0;
+
+    function nextStep() {
+      const message = document.getElementById("message");
+      const photo = document.getElementById("photo");
+      const btn = document.getElementById("btn");
+
+      if (step === 0) {
+        message.classList.remove("hidden");
+        btn.textContent = "Next 💙";
+        step++;
+      } 
+      else if (step === 1) {
+        photo.classList.remove("hidden");
+        btn.textContent = "I love you 🌊";
+        step++;
+      }
+    }
+
+    // create bubbles
+    for (let i = 0; i < 25; i++) {
+      const bubble = document.createElement("div");
+      bubble.classList.add("bubble");
+
+      const size = Math.random() * 40 + 10;
+      bubble.style.width = size + "px";
+      bubble.style.height = size + "px";
+      bubble.style.left = Math.random() * 100 + "vw";
+      bubble.style.animationDuration = Math.random() * 10 + 5 + "s";
+
+      document.body.appendChild(bubble);
+    }
+  </script>
+
+</body>
+</html>
